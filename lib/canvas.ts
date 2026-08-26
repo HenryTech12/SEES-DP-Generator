@@ -1,6 +1,7 @@
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
+  NAME_PLATE,
   NAME_TEXT,
   PHOTO_SLOT,
 } from "./template-config";
@@ -35,8 +36,11 @@ function drawCover(
 }
 
 function drawPhoto(ctx: CanvasRenderingContext2D, photo: PhotoSource) {
-  const { centerX, centerY, radius, ringColor, ringWidth } = PHOTO_SLOT;
+  const { centerX, centerY, radius } = PHOTO_SLOT;
 
+  // The template already bakes in the decorative ring around this circle;
+  // clipping a little inside its outer edge keeps that ring visible as a
+  // frame once the photo is drawn on top.
   ctx.save();
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
@@ -44,12 +48,6 @@ function drawPhoto(ctx: CanvasRenderingContext2D, photo: PhotoSource) {
   ctx.clip();
   drawCover(ctx, photo, centerX - radius, centerY - radius, radius * 2);
   ctx.restore();
-
-  ctx.beginPath();
-  ctx.arc(centerX, centerY, radius - ringWidth / 2, 0, Math.PI * 2);
-  ctx.lineWidth = ringWidth;
-  ctx.strokeStyle = ringColor;
-  ctx.stroke();
 }
 
 /** Splits a long name into two roughly-balanced lines at a whitespace boundary. */
@@ -72,7 +70,7 @@ function splitIntoTwoLines(name: string): [string, string] {
   return [name.slice(0, splitAt).trim(), name.slice(splitAt + 1).trim()];
 }
 
-const HARD_MIN_FONT_SIZE = 20;
+const HARD_MIN_FONT_SIZE = 13;
 
 function fitFontSize(
   ctx: CanvasRenderingContext2D,
@@ -119,6 +117,51 @@ function drawName(ctx: CanvasRenderingContext2D, name: string, fontFamily: strin
   ctx.fillText(line2, centerX, centerY + gap / 2);
 }
 
+/** Traces a rounded-rect path manually — broader mobile Safari support than ctx.roundRect. */
+function roundedRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+/**
+ * The template bakes in a "SEES UNILAG" placeholder inside the name pill.
+ * We paint over just that text with the pill's own color, then draw either
+ * the attendee's name or a faint placeholder in its place — the pill's
+ * border/shadow (part of the template art) is left untouched.
+ */
+function drawNamePlate(ctx: CanvasRenderingContext2D, name: string, fontFamily: string) {
+  const { x, y, width, height, cornerRadius, fillColor, placeholder, placeholderColor } =
+    NAME_PLATE;
+
+  ctx.save();
+  ctx.fillStyle = fillColor;
+  roundedRectPath(ctx, x, y, width, height, cornerRadius);
+  ctx.fill();
+  ctx.restore();
+
+  if (name) {
+    drawName(ctx, name, fontFamily);
+  } else {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = placeholderColor;
+    ctx.font = `${NAME_TEXT.fontWeight} ${NAME_TEXT.minFontSize + 4}px ${fontFamily}`;
+    ctx.fillText(placeholder, NAME_TEXT.centerX, NAME_TEXT.centerY);
+  }
+}
+
 export function drawDP(
   ctx: CanvasRenderingContext2D,
   template: HTMLImageElement,
@@ -133,8 +176,5 @@ export function drawDP(
     drawPhoto(ctx, photo);
   }
 
-  const trimmedName = name.trim();
-  if (trimmedName) {
-    drawName(ctx, trimmedName, fontFamily);
-  }
+  drawNamePlate(ctx, name.trim(), fontFamily);
 }

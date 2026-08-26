@@ -231,8 +231,11 @@ export default function DPGenerator() {
                       <span className="h-6 w-6 animate-spin rounded-full border-2 border-mint border-t-transparent motion-reduce:animate-none" />
                     </div>
                   ) : (
-                    <div className="pointer-events-none absolute inset-0 motion-safe:animate-pulse-glow">
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 motion-safe:animate-pulse-glow">
                       <div className="absolute inset-x-0 h-1/3 bg-gradient-to-b from-transparent via-mint/25 to-transparent motion-safe:animate-scan" />
+                      <span className="rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/80">
+                        Add your photo
+                      </span>
                     </div>
                   )}
                 </div>
