@@ -1,0 +1,56 @@
+<svg width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c2a1c"/>
+      <stop offset="55%" stop-color="#0a2018"/>
+      <stop offset="100%" stop-color="#061410"/>
+    </linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2b134"/>
+      <stop offset="100%" stop-color="#e0891f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+
+  <!-- faint grid texture -->
+  <g stroke="#1c4530" stroke-width="1" opacity="0.35">
+    <path d="M0 260 H1080"/>
+    <path d="M0 900 H1080"/>
+    <path d="M360 0 V1350"/>
+    <path d="M720 0 V1350"/>
+  </g>
+
+  <!-- top brand row -->
+  <g fill="#eafff3" font-family="Arial, sans-serif">
+    <circle cx="70" cy="70" r="28" fill="none" stroke="#5fe18c" stroke-width="3"/>
+    <circle cx="70" cy="70" r="6" fill="#5fe18c"/>
+    <text x="112" y="60" font-size="20" font-weight="700" letter-spacing="0.5">SOCIETY OF ELECTRICAL/</text>
+    <text x="112" y="83" font-size="20" font-weight="700" letter-spacing="0.5">ELECTRONICS &amp; COMPUTER ENGR STUDENTS</text>
+    <text x="112" y="106" font-size="18" fill="#5fe18c">@seesunilag</text>
+
+    <text x="1010" y="65" font-size="26" font-weight="800" text-anchor="end" fill="#5fe18c">LIGHTUP</text>
+    <text x="1010" y="95" font-size="26" font-weight="800" text-anchor="end" fill="#eafff3">CONFERENCE <tspan fill="#f2b134">2.0</tspan></text>
+  </g>
+
+  <!-- photo slot guide (covered by the user's photo at render time) -->
+  <circle cx="540" cy="560" r="324" fill="#123524" stroke="#2f6b48" stroke-width="4" stroke-dasharray="10 10"/>
+  <text x="540" y="570" font-size="26" fill="#4a7a5e" text-anchor="middle" font-family="Arial, sans-serif">Add your photo</text>
+
+  <!-- will be attending -->
+  <text x="540" y="945" font-size="54" font-weight="800" fill="#f2b134" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="2">WILL BE ATTENDING</text>
+
+  <!-- name text is drawn by canvas around y=1040, left blank here -->
+
+  <!-- wordmark -->
+  <text x="540" y="1135" font-size="46" font-weight="900" fill="#5fe18c" text-anchor="middle" font-family="Arial, sans-serif">Lightup Conference <tspan fill="#eafff3" font-size="26">2.0</tspan></text>
+
+  <!-- bottom info strip -->
+  <rect x="0" y="1230" width="1080" height="120" fill="url(#strip)"/>
+  <g fill="#1a1204" font-family="Arial, sans-serif">
+    <text x="40" y="1275" font-size="22" font-weight="800">DATE: August 27th, 2026</text>
+    <text x="40" y="1305" font-size="20">TIME: 9AM Prompt</text>
+    <text x="1040" y="1275" font-size="22" font-weight="800" text-anchor="end">VENUE:</text>
+    <text x="1040" y="1305" font-size="20" text-anchor="end">Jelili Adebisi Omotola Hall</text>
+  </g>
+</svg>
